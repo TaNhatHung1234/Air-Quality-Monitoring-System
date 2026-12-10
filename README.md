@@ -17,11 +17,9 @@ Dự án dùng mạng nơ-ron hồi quy LSTM để dự báo nhiệt độ phòn
 
 ```
 .
-├── firmware/                   # Mã nguồn ESP32 (PlatformIO)
-│   ├── platformio.ini
-│   ├── src/
-│   │   └── esp32.cpp           # Đọc cảm biến, FreeRTOS task, xuất CSV qua Serial
-│   └── include/
+├── arduino/
+│   └── sensor_node/
+│       └── sensor_node.ino     # Firmware ESP32 (Arduino IDE)
 ├── data/
 │   └── sensor_data.csv         # Dữ liệu đo thực tế
 ├── notebooks/
@@ -41,28 +39,26 @@ Dự án dùng mạng nơ-ron hồi quy LSTM để dự báo nhiệt độ phòn
 | Linh kiện | Chân ESP32 | Vai trò |
 |---|---|---|
 | ESP32 DevKit | — | Vi điều khiển, đọc cảm biến, kết nối Wi-Fi và NTP |
-| DHT22 | GPIO 4 | Nhiệt độ và độ ẩm |
+| DHT11 | GPIO 4 | Nhiệt độ và độ ẩm |
 | MQ-2 | GPIO 34 (ADC) | Khí gas (giá trị analog thô) |
 | GP2Y1010AU0F | LED: GPIO 26, Output: GPIO 35 (ADC) | Bụi mịn |
 
 ## Firmware ESP32
 
-Firmware được viết bằng Arduino framework trên FreeRTOS, build bằng PlatformIO.
+Firmware được viết bằng Arduino framework trên FreeRTOS, build bằng Arduino IDE.
 
-- **`sensorTask`**: chạy đều mỗi 2 giây bằng `vTaskDelayUntil`, đọc DHT22, MQ-2 và trung bình 5 mẫu bụi. Mẫu lỗi của DHT được ghi là NaN.
+- **`sensorTask`**: chạy đều mỗi 2 giây bằng `vTaskDelayUntil`, đọc DHT11, MQ-2 và trung bình 5 mẫu bụi. Mẫu lỗi của DHT được ghi là NaN.
 - **`outputTask`**: lấy dữ liệu từ hàng đợi (`xQueue`) và in ra Serial dạng CSV: `timestamp,temperature,humidity,gas_raw,dust_ugm3`.
 - Thời gian được đồng bộ qua NTP (`pool.ntp.org`, múi giờ UTC+7).
 - Công thức bụi: điện áp đo được được quy đổi theo datasheet GP2Y1010AU0F, không dùng hệ số thử nghiệm.
 
-Build và nạp:
+### Nạp firmware (Arduino IDE)
 
-```bash
-cd firmware
-pio run -t upload
-pio device monitor -b 115200
-```
-
-Trước khi nạp, điền SSID và mật khẩu Wi-Fi trong `esp32.cpp`.
+1. Cài board **esp32 by Espressif** qua Boards Manager.
+2. Cài thư viện **DHT sensor library** và **Adafruit Unified Sensor**.
+3. Mở `arduino/sensor_node/sensor_node.ino`.
+4. Chọn board **ESP32 Dev Module** và cổng COM tương ứng.
+5. Upload, sau đó mở Serial Monitor với 115200 baud.
 
 ## Dữ liệu
 
@@ -145,7 +141,7 @@ So sánh sai số MAE và RMSE:
 - Dữ liệu được thu thập trong một phòng và một khoảng thời gian ngắn, nên kết quả chưa đại diện cho các điều kiện khác.
 - Sai số thấp (khoảng 0.14 °C MAE) phần lớn do nhiệt độ phòng thay đổi chậm. Cần kiểm thử thêm với các sự kiện thay đổi đột ngột như bật điều hòa hoặc mở cửa.
 - Chưa có kiểm định nhiều lần chạy với các seed khác nhau, nên chưa biết độ dao động của kết quả.
-- Cảm biến DHT22 có sai số đo khoảng ±0.5 °C, nên sai số dự báo phải được đọc trong ngưỡng này.
+- Cảm biến DHT11 có sai số đo khoảng ±0.5 °C, nên sai số dự báo phải được đọc trong ngưỡng này.
 
 ## Hướng dẫn chạy
 
