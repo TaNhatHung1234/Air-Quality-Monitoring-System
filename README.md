@@ -1,6 +1,12 @@
-# Dự đoán nhiệt độ trong nhà bằng LSTM
+# Hệ thống giám sát và dự báo chất lượng không khí trong nhà
 
-Dự án dùng mạng nơ-ron hồi quy LSTM để dự báo nhiệt độ phòng sau 30 phút, dựa trên chuỗi lịch sử đo từ cảm biến gắn trên ESP32. Mô hình được so sánh với baseline đơn giản "giữ nguyên nhiệt độ hiện tại" trên tập test theo thứ tự thời gian.
+Dự án xây dựng hệ thống theo dõi chất lượng không khí trong nhà (Indoor Air Quality – IAQ) dựa trên dữ liệu cảm biến theo thời gian. Hệ thống thu thập các chỉ số chính như nhiệt độ, độ ẩm, CO₂, VOC, PM2.5 và chỉ số IAQ, đồng thời sử dụng mô hình LSTM để dự báo nhiệt độ phòng sau 30 phút.
+
+Mô hình LSTM được so sánh với baseline đơn giản “giữ nguyên nhiệt độ hiện tại” nhằm đánh giá khả năng dự báo trên dữ liệu thực tế.
+
+> **Ghi chú về phần cứng và dữ liệu**:  
+> Firmware ESP32 hiện tại hỗ trợ đọc các cảm biến cơ bản (DHT, MQ-2, GP2Y1010AU0F) để thu thập nhiệt độ, độ ẩm, gas raw và nồng độ bụi.  
+> Bộ dữ liệu dùng trong notebook chứa thêm các chỉ số CO₂, VOC, PM2.5, IAQ… phù hợp với bài toán giám sát chất lượng không khí trong nhà. Phần dự báo LSTM tập trung vào nhiệt độ như một thành phần quan trọng của môi trường trong nhà.
 
 ## Mục lục
 
