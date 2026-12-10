@@ -4,13 +4,13 @@
 
 // ===== Cấu hình chân =====
 #define DHT_PIN          4
-#define DHT_TYPE         DHT22
+#define DHT_TYPE         DHT11
 #define MQ2_PIN          34   // ADC1, chỉ đọc (input only)
 #define DUST_LED_PIN     26
 #define DUST_PIN         35   // ADC1, chỉ đọc (input only)
 
 // ===== Cấu hình lấy mẫu =====
-#define SAMPLE_PERIOD_MS 2000  // DHT22 cần tối thiểu 2 s giữa 2 lần đọc
+#define SAMPLE_PERIOD_MS 2000  // DHT11 cần tối thiểu 2 s giữa 2 lần đọc
 #define DUST_AVG_SAMPLES 5
 #define QUEUE_LEN        10
 
